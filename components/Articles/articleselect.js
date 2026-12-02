@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { RomiHeader, RomiClose, Container } from "../../src/romi";
 import BlogCard from "./blogcard";
-import { HUBS } from "../../src/romi/hubs/manifest";
+import { LISTED_HUBS } from "../../src/romi/hubs/manifest";
 import { POST_INDEX } from "../../src/romi/hubs/post-index";
 import { CARD_META } from "../../src/romi/hubs/card-meta";
 
@@ -47,7 +47,7 @@ const ArticleSelect = () => {
             {/* Category jump nav */}
             <nav aria-label="Blog categories" className="mt-8">
               <ul className="flex flex-wrap justify-center gap-2.5">
-                {HUBS.map((hub) => (
+                {LISTED_HUBS.map((hub) => (
                   <li key={hub.slug}>
                     <a
                       href={`#${hub.slug}`}
@@ -63,7 +63,7 @@ const ArticleSelect = () => {
         </Container>
       </section>
 
-      {HUBS.map((hub) => (
+      {LISTED_HUBS.map((hub) => (
         <section
           key={hub.slug}
           id={hub.slug}

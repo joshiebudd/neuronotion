@@ -5,10 +5,36 @@
  * Regenerate with: python3 scripts/build-post-index.py  (in the AI Chief of Staff repo)
  * Last generated: 19 Aug 2026, 46 posts. Manually appended 31 Aug 2026 (how-to-use-adhd-hyperfocus),
  * 4 Sep 2026 (adhd-boredom), 8 Sep 2026 (how-to-focus-with-adhd), 15 Sep 2026 (adhd-and-creativity),
- * 15 Oct 2026 (post-diagnostic-support-for-adhd).
+ * 15 Oct 2026 (post-diagnostic-support-for-adhd),
+ * 2 Dec 2026 (the five clinic guides in the adhd-clinics hub).
  */
 
 export const POST_INDEX = {
+  "needs-led-adhd-support-after-diagnosis": {
+    title: "Needs-Led Approach to ADHD After Diagnosis: Clinic Guide",
+    heading: "The Needs-Led Approach to ADHD After Diagnosis: What Clinics Should Offer",
+    blurb: "A needs-led approach to ADHD matches support to what each person needs. What clinics should offer after diagnosis, and how to show it is working.",
+  },
+  "adhd-post-diagnostic-support-options-for-clinics": {
+    title: "What Post-Diagnostic Support Do ADHD Clinics Offer? | Romi",
+    heading: "What Post-Diagnostic Support Do ADHD Clinics Offer? The Options Compared",
+    blurb: "ADHD clinics use seven kinds of post-diagnostic support. We compare cost, clinician time, outcome data and reach, and show which mix works for every patient.",
+  },
+  "adhd-outcome-measures-adults": {
+    title: "ADHD Outcome Measures for Adults: A Guide for Clinics | Romi",
+    heading: "ADHD Outcome Measures for Adults: Which Scales Clinics Use, and How to Track Them Between Appointments",
+    blurb: "ADHD outcome measures for adults compared: ASRS, ACOS, WFIRS-S, AAQoL, CGI, PHQ-9, GAD-7, WEMWBS. Items, time, licence and how often to measure.",
+  },
+  "nhs-approved-adhd-app": {
+    title: "Is There an NHS-Approved ADHD App? What Clinics Should Check",
+    heading: "Is There an NHS-Approved ADHD App? What ADHD Clinics Should Check",
+    blurb: "No. There is no NHS-approved ADHD app list. Here is what UK ADHD clinics should check before recommending an app: DTAC, DCB0129, DCB0160, MHRA and DSPT.",
+  },
+  "fonagy-review-cqc-adhd-tariff": {
+    title: "Fonagy Review: CQC and the ADHD Tariff Explained | Romi",
+    heading: "The Fonagy Review, CQC and the 2027 ADHD Tariff: What ADHD Clinics Need to Know",
+    blurb: "What the Fonagy review means for ADHD clinics: CQC regulation, outcome data and the April 2027 ADHD tariff, in plain English.",
+  },
   "post-diagnostic-support-for-adhd": {
     title: "What Is Post-Diagnostic Support for ADHD? | Romi",
     heading: "What Is Post-Diagnostic Support for ADHD, and Why Is the UK Finally Funding It?",

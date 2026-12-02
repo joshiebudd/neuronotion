@@ -41,6 +41,7 @@ export function BlogArticle({
   dateModifiedDisplay, // display form of dateModified, e.g. "Aug 19, 2026"
   readingTime, // optional, e.g. "8 min read"
   heroImage, // optional hero illustration/photo
+  faqs, // optional [{ q, a }] plain-text pairs; emits FAQPage JSON-LD (the post still renders its own FAQ block)
   children,
 }) {
   const canonical = slug ? `${SITE}/blog/${slug}` : undefined;
@@ -77,6 +78,20 @@ export function BlogArticle({
     ...(dateModified ? { dateModified } : {}),
     ...(canonical ? { mainEntityOfPage: { "@type": "WebPage", "@id": canonical } } : {}),
   };
+
+  // FAQPage schema, only for posts that pass `faqs`. Kept as plain text so the
+  // structured answers match the visible FAQ block word for word.
+  const faqLd = Array.isArray(faqs) && faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
 
   // Breadcrumb reflects the hub hierarchy added 19 Aug 2026.
   const breadcrumbLd = hub && canonical
@@ -120,6 +135,12 @@ export function BlogArticle({
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+          />
+        )}
+        {faqLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
           />
         )}
       </Head>
@@ -282,7 +303,7 @@ export function BlogArticle({
                         See the full guide
                       </span>
                       <span className="text-[14px] leading-relaxed text-[var(--romi-color-ink-muted)]">
-                        Everything we have written on {hub.h1.toLowerCase()}.
+                        Everything we have written on {hub.guideLabel || hub.h1.toLowerCase()}.
                       </span>
                     </Link>
                   </div>
@@ -291,7 +312,8 @@ export function BlogArticle({
             </section>
           )}
 
-        <RomiClose />
+        {/* A hub can swap the default "Try Romi" close for its own (the clinic hub books a call). */}
+        <RomiClose {...(hub?.close || {})} />
       </div>
     </>
   );
