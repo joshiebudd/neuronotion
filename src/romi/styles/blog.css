@@ -246,3 +246,17 @@
   color: var(--romi-color-ink);
   font-style: italic;
 }
+
+/* Compact variant for wide comparison tables (6+ columns), opt in with
+   className="romi-table-compact" on the <table>. Added 2 Dec 2026 for the
+   clinic guides, whose comparison tables were scrolling sideways. */
+.romi-article table.romi-table-compact {
+  font-size: 0.875rem;
+}
+.romi-article table.romi-table-compact th,
+.romi-article table.romi-table-compact td {
+  padding: 0.6rem 0.65rem;
+}
+.romi-article table.romi-table-compact thead th {
+  letter-spacing: 0;
+}

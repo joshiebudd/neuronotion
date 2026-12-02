@@ -29,7 +29,7 @@ const SIGNUP = "https://app.romiadhd.com/?page=signup";
  */
 export function HubPage({ hub }) {
   const canonical = `${SITE}/${hub.slug}`;
-  const siblings = HUBS.filter((h) => h.slug !== hub.slug);
+  const siblings = HUBS.filter((h) => h.slug !== hub.slug && !h.unlisted);
   const allPosts = hub.sections.flatMap((s) => s.posts);
 
   const jsonLd = {

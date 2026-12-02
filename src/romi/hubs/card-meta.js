@@ -8,6 +8,11 @@
  */
 
 export const CARD_META = {
+  "needs-led-adhd-support-after-diagnosis": { date: "Dec 2, 2026", image: "https://images.pexels.com/photos/39045225/pexels-photo-39045225.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  "adhd-post-diagnostic-support-options-for-clinics": { date: "Dec 2, 2026", image: "https://images.pexels.com/photos/2646530/pexels-photo-2646530.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  "adhd-outcome-measures-adults": { date: "Dec 2, 2026", image: "https://images.pexels.com/photos/10895042/pexels-photo-10895042.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  "nhs-approved-adhd-app": { date: "Dec 2, 2026", image: "https://images.pexels.com/photos/8293635/pexels-photo-8293635.jpeg?auto=compress&cs=tinysrgb&w=1200" },
+  "fonagy-review-cqc-adhd-tariff": { date: "Dec 2, 2026", image: "https://images.pexels.com/photos/6855079/pexels-photo-6855079.jpeg?auto=compress&cs=tinysrgb&w=1200" },
   "post-diagnostic-support-for-adhd": { date: "Oct 15, 2026", image: "https://images.pexels.com/photos/258525/pexels-photo-258525.jpeg?auto=compress&cs=tinysrgb&w=1200" },
   "adhd-and-creativity": { date: "Sep 15, 2026", image: "https://images.pexels.com/photos/33964233/pexels-photo-33964233.jpeg?auto=compress&cs=tinysrgb&w=1200" },
   "how-to-focus-with-adhd": { date: "Sep 8, 2026", image: "https://images.pexels.com/photos/31075675/pexels-photo-31075675.jpeg?auto=compress&cs=tinysrgb&w=1200" },

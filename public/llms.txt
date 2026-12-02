@@ -6,7 +6,7 @@ Romi is a web app at https://app.romiadhd.com. The marketing site, product docum
 
 ## Product
 
-- [What is the Romi ADHD app](https://www.romiadhd.com/adhd-app): overview of the app, who it is for, pricing and FAQs
+- [What is the Romi ADHD app](https://www.romiadhd.com/): overview of the app, who it is for, pricing and FAQs
 - [Product documentation](https://www.romiadhd.com/docs): how Romi works, feature by feature
 - [Getting started](https://www.romiadhd.com/docs/getting-started): first steps in the app
 - [Free ADHD Notion templates](https://www.romiadhd.com/templates): free planning, task and habit templates
@@ -20,6 +20,16 @@ Romi is a web app at https://app.romiadhd.com. The marketing site, product docum
 - [ADHD at work](https://www.romiadhd.com/adhd-at-work): disclosure, UK Equality Act 2010 rights, reasonable adjustments
 - [ADHD and daily life](https://www.romiadhd.com/adhd-daily-life): sleep, routines, habits and structure
 - [All articles](https://www.romiadhd.com/blogs): full blog index
+
+## For ADHD clinics
+
+- [Romi for ADHD clinics](https://www.romiadhd.com/romiforclinics): daily support for patients after diagnosis, with outcome data for the clinic
+- [Guides for ADHD clinics](https://www.romiadhd.com/adhd-clinics): the Fonagy review, CQC regulation, the 2027 ADHD tariff and post-diagnostic support
+- [The Fonagy review, CQC and the 2027 ADHD tariff](https://www.romiadhd.com/blog/fonagy-review-cqc-adhd-tariff): what is confirmed, what is not, and what clinics should do now
+- [Needs-led ADHD support after diagnosis](https://www.romiadhd.com/blog/needs-led-adhd-support-after-diagnosis): what a good post-diagnostic offer includes, with a minimum standard and a first-90-days plan
+- [Post-diagnostic support options for ADHD clinics](https://www.romiadhd.com/blog/adhd-post-diagnostic-support-options-for-clinics): seven options compared on cost, clinician time and outcome data
+- [ADHD outcome measures for adults](https://www.romiadhd.com/blog/adhd-outcome-measures-adults): which scales clinics use, how often to measure, and how to handle the data
+- [Is there an NHS-approved ADHD app?](https://www.romiadhd.com/blog/nhs-approved-adhd-app): what clinics should check, including DTAC, DCB0129, DCB0160, MHRA registration and the DSPT
 
 ## Frequently cited articles
 

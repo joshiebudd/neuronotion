@@ -34,6 +34,7 @@
  * Context: Romi's MHRA position turns on having no medical purpose. See the
  * MHRA medical-device memory before writing anything near this line.
  */
+import { CLINIC_DISCOVERY_URL } from "../components/clinic/clinic-data";
 
 export const HUBS = [
   {
@@ -343,9 +344,76 @@ export const HUBS = [
       },
     ],
   },
+
+  {
+    slug: "adhd-clinics",
+    // Unlisted (Josh, 2 Dec 2026): written for clinic owners, so it stays off the
+    // /blogs directory and out of the other hubs' links. Still in the sitemap and llms.txt.
+    unlisted: true,
+    query: "fonagy review adhd clinics",
+    title: "ADHD Clinics: Fonagy, CQC and Post-Diagnostic Care | Romi",
+    shortLabel: "For ADHD clinics",
+    h1: "For ADHD Clinics",
+    guideLabel: "ADHD clinics",
+    // Posts in this hub close with the clinic page's "book a call" block, not the consumer sign-up.
+    close: {
+      titleLine1: "Become the clinic",
+      titleLine2: "patients recommend",
+      titleNoWrap: false,
+      line1NoWrap: true,
+      titleClamp: "clamp(1.9rem, 4vw, 3rem)",
+      subtitle: "Better care, better value, and the differentiation that wins you referrals. Bring Romi to your clinic.",
+      footerTagline: "The personal companion for neurodivergent minds.",
+      ctaLabel: "Book a call",
+      bookCta: true,
+      bookUrl: CLINIC_DISCOVERY_URL,
+    },
+    description:
+      "Plain-English guides for ADHD clinics on the Fonagy review, CQC regulation, the 2027 ADHD tariff, post-diagnostic support and outcome data.",
+    kicker: "For clinic owners and clinical leads",
+    intro: [
+      "ADHD care in England is changing. The Fonagy review, published in October 2026, says a diagnosis should be the start of continuing care, not the end of it. CQC regulation of assessments and a national ADHD tariff are on the way, and outcome data is becoming the thing clinics get judged and paid on.",
+      "These guides explain what is confirmed, what is not, and what to do now, in plain English. They are written by the team behind Romi, which gives ADHD patients daily support after diagnosis and gives clinics the outcome data to show it.",
+    ],
+    sections: [
+      {
+        title: "What is changing",
+        posts: ["fonagy-review-cqc-adhd-tariff"],
+      },
+      {
+        title: "What good support looks like",
+        posts: ["needs-led-adhd-support-after-diagnosis", "adhd-post-diagnostic-support-options-for-clinics"],
+      },
+      {
+        title: "Measuring outcomes",
+        posts: ["adhd-outcome-measures-adults"],
+      },
+      {
+        title: "Choosing digital tools",
+        posts: ["nhs-approved-adhd-app"],
+      },
+    ],
+    faqs: [
+      {
+        q: "What does the Fonagy review mean for ADHD clinics?",
+        a: "It means clinics will increasingly be judged on what happens to patients after the report, rather than only on how many assessments they complete. The review calls for CQC regulation of all ADHD and autism assessments, outcome data as a condition of funding, and a guaranteed post-diagnostic offer for every patient.",
+      },
+      {
+        q: "Is there a national ADHD tariff yet?",
+        a: "Not yet. NHS England has said it will consult on national prices for NHS-funded ADHD and autism services, covering assessment, post-diagnostic support and follow-ups, with new payment arrangements intended from April 2027. No prices had been published as of 2 December 2026.",
+      },
+      {
+        q: "Why does outcome data matter so much now?",
+        a: "Because funding is moving towards it. NHS England already says commissioners should only pay when data standards are met, and the Fonagy review found that only around 10 of roughly 120 ADHD providers submitted data. Clinics that can show how patients are doing will be in a stronger position.",
+      },
+    ],
+  },
 ];
 
 export const HUB_BY_SLUG = Object.fromEntries(HUBS.map((h) => [h.slug, h]));
+
+/** Hubs shown on the /blogs directory and in hub-to-hub links (unlisted hubs are left out). */
+export const LISTED_HUBS = HUBS.filter((h) => !h.unlisted);
 
 /** Every post slug that belongs to a hub, flattened. */
 export const HUBBED_POSTS = HUBS.flatMap((h) => h.sections.flatMap((s) => s.posts));
