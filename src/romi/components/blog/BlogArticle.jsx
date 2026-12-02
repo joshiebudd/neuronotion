@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { RomiHeader } from "../marketing/RomiHeader";
 import { RomiClose } from "../marketing/RomiClose";
 import { Container } from "../layout/Container";
@@ -224,6 +224,15 @@ export function BlogArticle({
                     </p>
                   </div>
                 </div>
+
+                {/* Site-wide notice on every post (Josh, 2 Dec 2026): small, muted, but above the body. */}
+                <p className="mt-6 flex items-start gap-2 text-[13px] leading-snug text-[var(--romi-color-ink-muted)]">
+                  <Info aria-hidden="true" className="mt-[1px] h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    This article is general information, not a clinical claim. It has not been
+                    clinically reviewed by a medical or clinical safety professional.
+                  </span>
+                </p>
               </div>
             </Container>
           </section>
