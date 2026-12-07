@@ -581,14 +581,16 @@ export default function RomiForClinicsPage() {
             <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-full bg-[var(--romi-purple-pale)]">
               <Database aria-hidden="true" className="h-6 w-6 text-[var(--romi-indigo)]" />
             </span>
-            <p className="text-[var(--romi-color-ink)]" style={{ fontSize: "var(--romi-text-md)", lineHeight: "var(--romi-line-md)" }}>
-              <span className="font-bold">And all the while, in the background.</span> Every time a patient uses Romi, we&apos;re quietly
-              collecting outcome data on them, thousands of data points building a clear picture of how they&apos;re doing, ready for
-              your clinicians to see.*
-            </p>
-            <p className="mt-2 text-[11px] leading-snug text-[var(--romi-color-ink-soft)]">
-              *Romi monitors patients&apos; activity and the outcome data they enter. It does not monitor patients for clinical risk or alert you to it.
-            </p>
+            <div className="min-w-0 flex-1">
+              <p className="text-[var(--romi-color-ink)]" style={{ fontSize: "var(--romi-text-md)", lineHeight: "var(--romi-line-md)" }}>
+                <span className="font-bold">And all the while, in the background.</span> Every time a patient uses Romi, we&apos;re quietly
+                collecting outcome data on them, thousands of data points building a clear picture of how they&apos;re doing, ready for
+                your clinicians to see.*
+              </p>
+              <p className="mt-3 text-[11px] leading-snug text-[var(--romi-color-ink-soft)]">
+                *Romi monitors patients&apos; activity and the outcome data they enter. It does not monitor patients for clinical risk or alert you to it.
+              </p>
+            </div>
           </CurvedCard>
         </Container>
 
