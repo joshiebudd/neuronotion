@@ -126,6 +126,9 @@ export function RomiTestimonials({
   ctaLabel = "Get Romi in your corner",
   ctaHref = "https://app.romiadhd.com/?page=signup",
   bookCta = false, // when true, the CTA opens the Motion booking modal
+  badge = "Don't just take it from us...",
+  title = "Loved by beautifully chaotic brains 💜",
+  items = testimonials, // real quotes: reorder them, never reword them
 }) {
   const onCtaClick = (event) => {
     if (ctaHref.startsWith("#")) {
@@ -144,7 +147,7 @@ export function RomiTestimonials({
     >
       <Container>
         <div className="mb-9 flex justify-center">
-          <Badge tone="dark" character={{ body: 8, expression: "01-laughing" }}>Don&apos;t just take it from us...</Badge>
+          <Badge tone="dark" character={{ body: 8, expression: "01-laughing" }}>{badge}</Badge>
         </div>
 
         <h2
@@ -155,11 +158,11 @@ export function RomiTestimonials({
             lineHeight: "clamp(2.2rem, 7.3vw, var(--romi-line-display-md))",
           }}
         >
-          Loved by beautifully chaotic brains 💜
+          {title}
         </h2>
 
         <div className="mt-14">
-          <RomiTestimonialsCarousel />
+          <RomiTestimonialsCarousel items={items} />
         </div>
 
         <div className="mt-14 flex flex-col items-center gap-6">

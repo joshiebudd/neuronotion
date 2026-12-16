@@ -11,7 +11,7 @@ import { testimonials, TestimonialCard } from "./RomiTestimonials";
  * seamless loop. Arrows match the legacy chevron pattern, restyled for the light
  * cream band.
  */
-export function RomiTestimonialsCarousel() {
+export function RomiTestimonialsCarousel({ items = testimonials } = {}) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -46,7 +46,7 @@ export function RomiTestimonialsCarousel() {
       <div className="overflow-hidden" ref={emblaRef}>
         {/* negative margin pairs with slide padding to give an even gutter */}
         <div className="-ml-3 flex touch-pan-y">
-          {testimonials.map((item) => (
+          {items.map((item) => (
             <div
               key={item.name}
               className="min-w-0 shrink-0 grow-0 basis-full pl-3 sm:basis-1/2 md:basis-1/3"

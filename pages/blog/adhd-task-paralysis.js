@@ -109,7 +109,7 @@ const AdhdTaskParalysisBlog = () => {
               <br />
               <h2 className="blog-subheader">How Does Romi Help With ADHD Task Paralysis?</h2>
               <p className="blog-body">
-                <strong>Romi</strong> is the clinically backed personal companion built for how ADHD brains actually work, and it targets task paralysis at its two weakest points: the size of the first step and the number of decisions standing between you and starting.
+                <strong>Romi</strong>, <Link href="/adhd-app" className="text-blue-600 hover:underline">our ADHD app for adults</Link>, is the clinically backed personal companion built for how ADHD brains actually work, and it targets task paralysis at its two weakest points: the size of the first step and the number of decisions standing between you and starting.
               </p>
               <br />
               <br />

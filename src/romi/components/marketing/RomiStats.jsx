@@ -71,7 +71,16 @@ function useCountOnVisible(end, durationMs = 1800) {
   return [value, ref];
 }
 
-export function RomiStats() {
+// Copy can be overridden per page (/adhd-app); the defaults are the homepage copy.
+// The figures and their labels are study results, so they are not overridable.
+export function RomiStats({
+  badge = (
+    <>
+      Shaped by lived experience <span className="italic">and</span> science.
+    </>
+  ),
+  headline = "ADHDers already have Romi in their corner",
+} = {}) {
   const [count, countRef] = useCountOnVisible(SUPPORTED_COUNT);
 
   return (
@@ -79,7 +88,7 @@ export function RomiStats() {
       <Container>
         <div className="mb-10 flex justify-center">
           <Badge avatar="/romi/landing/badge-window-stats.svg">
-            <span>Shaped by lived experience <span className="italic">and</span> science.</span>
+            <span>{badge}</span>
           </Badge>
         </div>
 
@@ -95,7 +104,7 @@ export function RomiStats() {
           <span className="text-[var(--romi-purple)]" style={{ fontSize: "1.12em", letterSpacing: "-0.03em" }}>
             {count.toLocaleString()}
           </span>{" "}
-          <span>ADHDers already have Romi in their corner</span>
+          <span>{headline}</span>
         </h2>
 
         <div className="mx-auto mt-14 grid max-w-[1040px] grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-10 md:gap-y-14">

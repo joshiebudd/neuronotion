@@ -109,7 +109,7 @@ const ADHDFearNewThingsBlog = () => {
               <br />
               <br />
               <p className="blog-body">
-                <strong>Romi</strong> was built differently. The foundational question wasn&apos;t &quot;How do we make a productivity tool?&quot; It was &quot;How do ADHD brains actually function, and what support do they need?&quot;
+                <strong>Romi</strong>, <Link href="/adhd-app" className="text-blue-600 hover:underline">our own ADHD app</Link>, was built differently. The foundational question wasn&apos;t &quot;How do we make a productivity tool?&quot; It was &quot;How do ADHD brains actually function, and what support do they need?&quot;
               </p>
               <br />
               <br />

@@ -87,7 +87,15 @@ function ComparisonCard({ tone, icon: Icon, title, points, isVisible }) {
   );
 }
 
-export function RomiDifference() {
+// Copy can be overridden per page (/adhd-app); the defaults are the homepage copy.
+export function RomiDifference({
+  titleLine1 = "We know you've been failed before.",
+  titleLine2 = "This time is different.",
+  romiTitle = "Romi's ADHD-first design:",
+  romiList = romiPoints,
+  otherTitle = 'Other "ADHD-friendly" tools:',
+  otherList = otherPoints,
+} = {}) {
   const gridRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -113,24 +121,24 @@ export function RomiDifference() {
             lineHeight: "clamp(2.2rem, 7.3vw, var(--romi-line-display-md))",
           }}
         >
-          We know you&apos;ve been failed before.
+          {titleLine1}
           <br />
-          This time is different.
+          {titleLine2}
         </h2>
 
         <div ref={gridRef} className="mt-14 grid gap-6 md:grid-cols-2 md:gap-8">
           <ComparisonCard
             tone="positive"
             icon={Check}
-            title="Romi's ADHD-first design:"
-            points={romiPoints}
+            title={romiTitle}
+            points={romiList}
             isVisible={isVisible}
           />
           <ComparisonCard
             tone="negative"
             icon={XCircle}
-            title={'Other "ADHD-friendly" tools:'}
-            points={otherPoints}
+            title={otherTitle}
+            points={otherList}
             isVisible={isVisible}
           />
         </div>
