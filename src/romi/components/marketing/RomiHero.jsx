@@ -4,7 +4,12 @@ import { Container } from "../layout/Container";
 import { Button } from "../ui/Button";
 import { STORE_LINKS } from "../../lib/store-links";
 
-export function RomiHero() {
+// Copy can be overridden per page (/adhd-app); the defaults are the homepage copy.
+export function RomiHero({
+  greeting = "Meet",
+  headline = "Your Personal ADHD Companion",
+  subtitle = "Life with ADHD is hard. Romi helps make it easier. Romi supports you to function better and feel well, at work and at home, through simple voice conversations.",
+} = {}) {
   return (
     // Logos now live in their own standalone <RomiLogos curve> section on the
     // page (identical to the corporate page), so the hero is flat + no curve.
@@ -13,13 +18,12 @@ export function RomiHero() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="mx-auto max-w-[640px] text-center lg:mx-0 lg:text-left">
             <h1 className="max-w-[680px] text-[clamp(2.05rem,5.4vw,2.9rem)] font-bold leading-[1.04] tracking-[-0.015em] text-[var(--romi-color-ink)] md:text-[clamp(2.9rem,5.4vw,5rem)]">
-              Meet <span style={{ color: "var(--romi-purple)" }}>Romi</span>,
+              {greeting} <span style={{ color: "var(--romi-purple)" }}>Romi</span>,
               <br />
-              Your Personal ADHD Companion
+              {headline}
             </h1>
             <p className="mx-auto mt-8 max-w-[540px] text-[clamp(1.15rem,1.5vw,1.4rem)] font-medium leading-[1.6] text-[var(--romi-color-ink-muted)] lg:mx-0">
-              Life with ADHD is hard. Romi helps make it easier. Romi supports you to function
-              better and feel well, at work and at home, through simple voice conversations.
+              {subtitle}
             </p>
 
             <div className="mx-auto mt-9 inline-flex flex-col items-center gap-4 lg:mx-0">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from 'react';
 import { BlogArticle } from '../../src/romi';
 
@@ -69,7 +70,7 @@ const CalmerYouBlog = () => {
         <br />
         <h2 className="blog-subheader">Romi: The AI Companion That Frees Your Focus</h2>
         <p className="blog-body">
-          Romi is more than just an ADHD app. It&apos;s a companion that works around the broken parts of your executive function, taking on the cognitive load of planning and prioritising so your brain can focus on what it does best: <strong>doing</strong>.
+          Romi is more than just an <Link href="/adhd-app" className="text-blue-600 hover:underline">ADHD app</Link>. It&apos;s a companion that works around the broken parts of your executive function, taking on the cognitive load of planning and prioritising so your brain can focus on what it does best: <strong>doing</strong>.
         </p>
         <br />
         <br />

@@ -60,7 +60,15 @@ function useReducedMotion() {
   return reducedMotion;
 }
 
-export function RomiStruggles() {
+// Copy can be overridden per page (/adhd-app); the defaults are the homepage copy.
+// `items` replaces the bubble text only: position, size and tone stay the same.
+export function RomiStruggles({
+  badge = "We know the feeling",
+  title = "ADHD can be exhausting.",
+  body = "You feel like you have to work twice as hard as everyone else to achieve the same thing. Simply keeping your life together takes up 90% of your energy. Which doesn't leave you much left over.",
+  items,
+  handoff = "Romi was built to help make it lighter.",
+} = {}) {
   const cellRef = useRef(null);
   const elRefs = useRef([]);
   const bodies = useRef([]);
@@ -247,19 +255,17 @@ export function RomiStruggles() {
     <section className="relative -mt-12 overflow-hidden bg-[var(--romi-beige-deep)] pb-0 pt-24 md:-mt-16 md:pb-0 md:pt-32">
       <Container>
         <div className="mb-12 flex justify-center md:mb-14">
-          <Badge tone="dark" avatar="/romi/landing/badge-window-struggles.svg">We know the feeling</Badge>
+          <Badge tone="dark" avatar="/romi/landing/badge-window-struggles.svg">{badge}</Badge>
         </div>
 
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           {/* Left: title + copy */}
           <div className="flex flex-col items-start text-left">
             <h2 className="text-[2.25rem] font-bold leading-[1.08] tracking-[-0.01em] text-[var(--romi-color-heading)] sm:text-5xl">
-              ADHD can be exhausting.
+              {title}
             </h2>
             <p className="mt-5 max-w-md text-lg leading-8 text-[var(--romi-color-ink-muted)]">
-              You feel like you have to work twice as hard as everyone else to
-              achieve the same thing. Simply keeping your life together takes up
-              90% of your energy. Which doesn&apos;t leave you much left over.
+              {body}
             </p>
           </div>
 
@@ -271,7 +277,8 @@ export function RomiStruggles() {
             />
             {/* Clip layer: keeps every blob AND its drop shadow inside the circle */}
             <div className="absolute inset-0 overflow-hidden rounded-full">
-            {struggles.map((item, index) => {
+            {struggles.map((base, index) => {
+              const item = items?.[index] ? { ...base, ...items[index] } : base;
               const isActive = activeIndex === index;
               const blob = BLOBS[item.tone];
               return (
@@ -351,7 +358,7 @@ export function RomiStruggles() {
         <div className="mt-8 flex flex-col items-center gap-3 text-center md:mt-9">
           <ArrowDown aria-hidden="true" strokeWidth={2.25} className="h-7 w-7 text-[var(--romi-purple)]" />
           <p className="text-[1.2rem] font-semibold text-[var(--romi-color-heading)]">
-            Romi was built to help make it lighter.
+            {handoff}
           </p>
         </div>
       </Container>

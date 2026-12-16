@@ -7,6 +7,7 @@ Romi is a web app at https://app.romiadhd.com. The marketing site, product docum
 ## Product
 
 - [What is the Romi ADHD app](https://www.romiadhd.com/): overview of the app, who it is for, pricing and FAQs
+- [Romi, a personal ADHD app for adults](https://www.romiadhd.com/adhd-app): what the app helps with, how it differs from other ADHD apps, pricing and FAQs
 - [Product documentation](https://www.romiadhd.com/docs): how Romi works, feature by feature
 - [Getting started](https://www.romiadhd.com/docs/getting-started): first steps in the app
 - [Free ADHD Notion templates](https://www.romiadhd.com/templates): free planning, task and habit templates

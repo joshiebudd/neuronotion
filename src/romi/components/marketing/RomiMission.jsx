@@ -227,6 +227,8 @@ export function RomiMission({
   badge = "The team behind the mission",
   tone = "light", // "light" (landing) | "deep" (corporate band)
   corporate = false, // corporate page: Vlad's autism bullet + a work-specific mission
+  bios, // optional per-page bullets, keyed by first name (e.g. { Josh: [...] })
+  mission, // optional per-page wording of the mission line
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -252,7 +254,9 @@ export function RomiMission({
   };
   const foundersList = corporate
     ? founders.map((f) => (corporateBios[f.first] ? { ...f, bio: corporateBios[f.first] } : f))
-    : founders;
+    : bios
+      ? founders.map((f) => (bios[f.first] ? { ...f, bio: bios[f.first] } : f))
+      : founders;
 
   // Landing arrived at via /rominewlanding#team (e.g. Team nav from another
   // page). On mobile there is no GSAP pin, so scroll here once laid out.
@@ -312,9 +316,10 @@ export function RomiMission({
             }}
           >
             <span className="text-[var(--romi-purple)]">Our Mission:</span>{" "}
-            {corporate
-              ? "To give neurodivergent people an equal chance at thriving at work."
-              : "To give people with ADHD an equal chance at thriving in life."}
+            {mission ||
+              (corporate
+                ? "To give neurodivergent people an equal chance at thriving at work."
+                : "To give people with ADHD an equal chance at thriving in life.")}
           </h2>
         </div>
       </Container>

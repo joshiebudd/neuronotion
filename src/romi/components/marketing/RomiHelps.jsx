@@ -113,10 +113,10 @@ function StepText({ step }) {
   );
 }
 
-function Dots({ index, onSelect }) {
+function Dots({ steps, index, onSelect }) {
   return (
     <div className="flex items-center gap-3">
-      {helps.map((item, i) => (
+      {steps.map((item, i) => (
         <button
           key={item.title}
           type="button"
@@ -132,7 +132,7 @@ function Dots({ index, onSelect }) {
   );
 }
 
-function HelpsInner({ index, onSelect }) {
+function HelpsInner({ steps, index, onSelect }) {
   const [displayed, setDisplayed] = useState(index);
   const stageRef = useRef(null);
 
@@ -167,7 +167,7 @@ function HelpsInner({ index, onSelect }) {
     };
   }, [index, displayed]);
 
-  const shown = helps[displayed];
+  const shown = steps[displayed];
 
   return (
     <Container className="w-full py-14 lg:py-0">
@@ -184,7 +184,7 @@ function HelpsInner({ index, onSelect }) {
 
       {/* Persistent progress indicator */}
       <div className="mt-10 flex justify-center">
-        <Dots index={index} onSelect={onSelect} />
+        <Dots steps={steps} index={index} onSelect={onSelect} />
       </div>
     </Container>
   );
@@ -243,7 +243,10 @@ function CarouselArrow({ dir, onClick }) {
   );
 }
 
-export function RomiHelps() {
+// Copy can be overridden per page (/adhd-app); the defaults are the homepage copy.
+// `copy` replaces the text of each step only: the screens and colours stay the same.
+export function RomiHelps({ copy } = {}) {
+  const items = copy ? helps.map((step, i) => ({ ...step, titleNode: undefined, ...copy[i] })) : helps;
   const pinRef = useRef(null);
   const stRef = useRef(null);
   const indexRef = useRef(0);
@@ -264,7 +267,7 @@ export function RomiHelps() {
         const gsap = gsapMod.gsap || gsapMod.default;
         const ScrollTrigger = stMod.ScrollTrigger || stMod.default;
         gsap.registerPlugin(ScrollTrigger);
-        const steps = helps.length;
+        const steps = helps.length; // same number of steps on every page
         stRef.current = ScrollTrigger.create({
           trigger: pinRef.current,
           start: "top top",
@@ -321,7 +324,7 @@ export function RomiHelps() {
       {/* Desktop: GSAP-pinned demo */}
       <div className="hidden lg:block">
         <div ref={pinRef} className="flex h-screen items-center">
-          <HelpsInner index={index} onSelect={goTo} />
+          <HelpsInner steps={items} index={index} onSelect={goTo} />
         </div>
       </div>
 
@@ -333,7 +336,7 @@ export function RomiHelps() {
           <div className="mx-auto max-w-[460px]">
             {/* Text: overlapping cells (height = tallest step) */}
             <div className="grid">
-              {helps.map((step, i) => (
+              {items.map((step, i) => (
                 <div
                   key={step.title}
                   aria-hidden={i !== index}
@@ -351,7 +354,7 @@ export function RomiHelps() {
             <div className="mt-6 flex items-center justify-center gap-1.5">
               <CarouselArrow dir="prev" onClick={() => goTo((index - 1 + helps.length) % helps.length)} />
               <div className="grid">
-                {helps.map((step, i) => (
+                {items.map((step, i) => (
                   <img
                     key={step.screenImg}
                     src={step.screenImg}
@@ -368,7 +371,7 @@ export function RomiHelps() {
             </div>
 
             <div className="mt-6 flex justify-center">
-              <Dots index={index} onSelect={goTo} />
+              <Dots steps={items} index={index} onSelect={goTo} />
             </div>
 
             <div className="mt-7 flex justify-center">

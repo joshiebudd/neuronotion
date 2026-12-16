@@ -220,6 +220,17 @@ export function HubPage({ hub }) {
                 Romi is a personal ADHD companion. It holds what you would otherwise
                 have to remember, breaks work down when starting feels impossible,
                 and is there on the days that are harder than usual.
+                {/* Keeps /adhd-app linked from every guide. Not on the clinic hub. */}
+                {!hub.unlisted && (
+                  <>
+                    {" "}
+                    See what{" "}
+                    <Link href="/adhd-app" className="font-semibold text-[var(--romi-color-primary)] hover:underline">
+                      our ADHD app
+                    </Link>{" "}
+                    can do.
+                  </>
+                )}
               </p>
               <a
                 href={`${SIGNUP}&utm_source=site&utm_medium=hub&utm_content=${hub.slug}`}

@@ -26,7 +26,15 @@ const features = [
   "and more!",
 ];
 
-export function RomiPricing() {
+// Copy can be overridden per page (/adhd-app); the defaults are the homepage copy.
+// The price itself is not a prop, so it can only ever be changed in one place.
+export function RomiPricing({
+  title = "Simple, transparent pricing.",
+  subtitle = "One plan. Everything included. No limits.",
+  trialNote = "7-day free trial. No card required.",
+  items = features,
+  ctaLabel = "Start your free trial",
+} = {}) {
   return (
     <section id="pricing" className="scroll-mt-24 bg-[var(--romi-color-bg)] pb-16 pt-12 md:pb-20 md:pt-14">
       <Container>
@@ -42,14 +50,14 @@ export function RomiPricing() {
             lineHeight: "clamp(2.2rem, 7.3vw, var(--romi-line-display-md))",
           }}
         >
-          Simple, transparent pricing.
+          {title}
         </h2>
 
         <p
           className="mx-auto mt-5 max-w-[560px] text-center text-[var(--romi-color-ink-muted)]"
           style={{ fontSize: "var(--romi-text-lg)", lineHeight: "var(--romi-line-lg)" }}
         >
-          One plan. Everything included. No limits.
+          {subtitle}
         </p>
 
         <div className="mx-auto mt-10 max-w-[460px]">
@@ -81,12 +89,12 @@ export function RomiPricing() {
                 className="mt-3 text-[var(--romi-color-ink-muted)]"
                 style={{ fontSize: "var(--romi-text-md)", lineHeight: "var(--romi-line-md)" }}
               >
-                7-day free trial. No card required.
+                {trialNote}
               </p>
             </div>
 
             <ul className="mt-8 space-y-3">
-              {features.map((item) => (
+              {items.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="mt-0.5 grid h-6 w-6 flex-shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--romi-mint)_55%,white)]">
                     <Check aria-hidden="true" className="h-4 w-4 text-[var(--romi-mint-deep)]" />
@@ -102,7 +110,7 @@ export function RomiPricing() {
             </ul>
 
             <Button as="a" href={SIGNUP_URL} size="xl" className="mt-8 w-full text-[1.05rem]">
-              Start your free trial
+              {ctaLabel}
               <ArrowRight aria-hidden="true" className="h-5 w-5" />
             </Button>
           </CurvedCard>

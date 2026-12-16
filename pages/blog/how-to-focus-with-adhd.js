@@ -99,7 +99,7 @@ const HowToFocusWithAdhdBlog = () => {
               <br />
               <h2 className="blog-subheader">How Romi Helps You Focus With ADHD</h2>
               <p className="blog-body">
-                <strong>Romi</strong> exists because of that exact discovery: that working with an ADHD brain, instead of forcing it through a neurotypical template, is what actually makes focus sustainable.
+                <strong>Romi</strong>, <Link href="/adhd-app" className="text-blue-600 hover:underline">our ADHD app</Link>, exists because of that exact discovery: that working with an ADHD brain, instead of forcing it through a neurotypical template, is what actually makes focus sustainable.
               </p>
               <br />
               <br />

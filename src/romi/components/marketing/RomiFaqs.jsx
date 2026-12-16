@@ -15,7 +15,7 @@ import { Container } from "../layout/Container";
 const faqs = [
   {
     question: `What if I forget to use it?`,
-    answer: `Forgetting is kind of the whole point of ADHD, so we planned for it. From day one, Romi is built to give you a far better chance of coming back than a typical app, because we designed it around the psychology of how people actually build habits with something digital. And if you still forget? You can have Romi call your phone for a five-minute check-in each morning.`,
+    answer: `Forgetting is kind of the whole point of ADHD, so we planned for it. From day one, Romi is built to give you a far better chance of coming back than a typical app, because we designed it around the psychology of how people actually build habits with something digital.`,
   },
   {
     question: `I'm not good with technology. Is this complicated?`,
@@ -118,7 +118,8 @@ export function FaqItem({ faq, open, onToggle }) {
 
 const VISIBLE = 4;
 
-export function RomiFaqs() {
+// Questions can be overridden per page (/adhd-app); the defaults are the homepage ones.
+export function RomiFaqs({ items = faqs } = {}) {
   const [openIndex, setOpenIndex] = useState(null);
   const [expanded, setExpanded] = useState(false);
   const extraRef = useRef(null);
@@ -152,14 +153,14 @@ export function RomiFaqs() {
       <Container>
         <div className="mx-auto max-w-[900px]">
           <div className="space-y-5">
-            {faqs.slice(0, VISIBLE).map((faq, i) => (
+            {items.slice(0, VISIBLE).map((faq, i) => (
               <FaqItem key={faq.question} faq={faq} open={openIndex === i} onToggle={() => toggle(i)} />
             ))}
           </div>
 
           {expanded && (
             <div ref={extraRef} className="mt-5 space-y-5">
-              {faqs.slice(VISIBLE).map((faq, i) => {
+              {items.slice(VISIBLE).map((faq, i) => {
                 const idx = i + VISIBLE;
                 return (
                   <div key={faq.question} className="opacity-0">
@@ -170,7 +171,7 @@ export function RomiFaqs() {
             </div>
           )}
 
-          {faqs.length > VISIBLE && (
+          {items.length > VISIBLE && (
             <div className="mt-8 flex justify-center">
               {!expanded ? (
                 <button
