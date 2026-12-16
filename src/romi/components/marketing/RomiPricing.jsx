@@ -6,7 +6,7 @@ import { Container } from "../layout/Container";
 
 /*
  * Consumer pricing for the main landing. One plan (Romi Plus), lifted from the
- * live site's pricing: a 7-day free trial, then £19/month, no card required.
+ * live site's pricing: a 7-day free trial, then £15/month, no card required.
  * Same card language as the corporate pricing section. Light band; sits between
  * the awards strip and the FAQs.
  */
@@ -71,7 +71,7 @@ export function RomiPricing() {
                   className="font-bold text-[var(--romi-color-heading)]"
                   style={{ fontFamily: "var(--romi-font-display)", fontSize: "clamp(2.5rem, 8vw, 3.6rem)", lineHeight: 1 }}
                 >
-                  £19
+                  £15
                 </span>
                 <span className="font-semibold text-[var(--romi-color-ink-muted)]" style={{ fontSize: "1.15rem" }}>
                   /month
