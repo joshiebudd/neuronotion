@@ -20,7 +20,7 @@ export default function SubscriptionDocs() {
   return (
     <DocsArticle slug="subscription" sections={sections}>
       <p className="docs-lead">
-        Romi has one paid plan, Romi Pro at US$19 a month: this page covers the
+        Romi has one paid plan, Romi Pro at £15 a month: this page covers the
         free trial, how to upgrade, and how to cancel on the web or through
         Apple.
       </p>
@@ -41,8 +41,7 @@ export default function SubscriptionDocs() {
 
       <h2 id="upgrade-to-pro">Upgrade to Pro</h2>
       <p>
-        Pro is a monthly subscription: US$19 per month, with the price also
-        shown in your local currency if you are outside the US. It renews
+        Pro is a monthly subscription at £15 per month. It renews
         automatically each month unless you cancel at least 24 hours before
         the period ends, and you can cancel anytime.
       </p>
