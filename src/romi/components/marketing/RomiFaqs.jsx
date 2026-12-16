@@ -15,7 +15,7 @@ import { Container } from "../layout/Container";
 const faqs = [
   {
     question: `What if I forget to use it?`,
-    answer: `Forgetting is kind of the whole point of ADHD, so we planned for it. From day one, Romi is built to give you a far better chance of coming back than a typical app, because we designed it around the psychology of how people actually build habits with something digital. And if you still forget? You can have Romi call your phone for a five-minute check-in each morning.`,
+    answer: `Forgetting is kind of the whole point of ADHD, so we planned for it. From day one, Romi is built to give you a far better chance of coming back than a typical app, because we designed it around the psychology of how people actually build habits with something digital.`,
   },
   {
     question: `I'm not good with technology. Is this complicated?`,
